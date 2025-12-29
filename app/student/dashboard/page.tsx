@@ -102,7 +102,7 @@ export default function StudentDashboard() {
       </div>
 
       {/* ACTION BUTTONS */}
-      <div className="flex flex-wrap gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-8">
         <button
           onClick={() => router.push("/student/history")}
           className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-purple-600 text-white rounded-lg shadow hover:from-cyan-700 hover:to-purple-700 transition-all duration-300"
@@ -148,7 +148,7 @@ export default function StudentDashboard() {
               </span>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg">
                 <p className="text-sm text-gray-500 dark:text-gray-400">Instructor</p>
                 <p className="text-lg font-medium text-gray-900 dark:text-white mt-1">{session.instructorEmail}</p>

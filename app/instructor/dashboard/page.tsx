@@ -104,7 +104,7 @@ export default function InstructorDashboard() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row flex-wrap gap-4 mb-8">
         <button
           onClick={() => router.push("/instructor/history")}
           className="px-6 py-3 bg-gradient-to-r from-cyan-600 to-purple-600 text-white rounded-lg shadow hover:from-cyan-700 hover:to-purple-700 transition-all duration-300"
@@ -133,7 +133,7 @@ export default function InstructorDashboard() {
       )}
 
       {sessions.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {sessions.map((s) => (
             <div key={s.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow duration-300">
               <div className="flex justify-between items-start mb-4">

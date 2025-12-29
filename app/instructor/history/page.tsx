@@ -86,7 +86,29 @@ export default function InstructorHistory() {
   
       {rows.length > 0 && (
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto sm:hidden">
+            <div className="p-4 space-y-4">
+              {rows.map((r, i) => (
+                <div key={i} className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg border border-gray-200 dark:border-gray-600">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <p className="text-sm font-medium text-gray-900 dark:text-white">Student</p>
+                      <p className="text-sm text-gray-700 dark:text-gray-300">{r.studentEmail}</p>
+                    </div>
+                  </div>
+                  <div className="mt-2">
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">Day</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{r.slot.day}</p>
+                  </div>
+                  <div className="mt-2">
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">Time Slot</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{r.slot.start} – {r.slot.end}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="hidden sm:block overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
               <thead className="bg-gray-50 dark:bg-gray-700">
                 <tr>
