@@ -39,58 +39,79 @@ export default function AdminUsersPage() {
     fetchUsers();
   };
 
-  if (loading) return <p className="p-6">Loading users...</p>;
+  if (loading) return (
+    <div className="flex justify-center items-center h-64">
+      <div className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-purple-600">
+        Loading users...
+      </div>
+    </div>
+  );
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">All Users</h1>
+    <div className="max-w-7xl mx-auto">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">User Management</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-2">
+          Manage all users in the system
+        </p>
+      </div>
 
-      <table className="w-full border">
-        <thead>
-          <tr className="border-b">
-            <th className="p-2 text-left">Email</th>
-            <th className="p-2">Role</th>
-            <th className="p-2">Status</th>
-            <th className="p-2">Action</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {users.map((u) => (
-            <tr key={u.id} className="border-b">
-              <td className="p-2">{u.email}</td>
-              <td className="p-2 text-center">{u.role}</td>
-              <td className="p-2 text-center">
-                {u.active ? "Active" : "Disabled"}
-              </td>
-              <td className="p-2 space-x-2 text-center">
-                {u.role !== "admin" && (
-                  <button
-                    onClick={() =>
-                      updateRole(
-                        u.id,
-                        u.role === "student" ? "instructor" : "student"
-                      )
-                    }
-                    className="px-2 py-1 bg-blue-500 text-white text-sm rounded"
-                  >
-                    {u.role === "student"
-                      ? "Make Instructor"
-                      : "Make Student"}
-                  </button>
-                )}
-
-                <button
-                  onClick={() => toggleActive(u.id, u.active)}
-                  className="px-2 py-1 bg-red-500 text-white text-sm rounded"
-                >
-                  {u.active ? "Disable" : "Enable"}
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-700">
+              <tr>
+                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Email</th>
+                <th scope="col" className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Role</th>
+                <th scope="col" className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                <th scope="col" className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+              {users.map((u) => (
+                <tr key={u.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">{u.email}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    <div className="text-sm text-gray-900 dark:text-white capitalize">{u.role}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center">
+                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${u.active ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'}`}>
+                      {u.active ? 'Active' : 'Disabled'}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                    <div className="flex justify-center space-x-2">
+                      {u.role !== "admin" && (
+                        <button
+                          onClick={() =>
+                            updateRole(
+                              u.id,
+                              u.role === "student" ? "instructor" : "student"
+                            )
+                          }
+                          className="px-3 py-1 bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-sm rounded-lg shadow hover:from-cyan-700 hover:to-blue-700 transition-all duration-300"
+                        >
+                          {u.role === "student"
+                            ? "Make Instructor"
+                            : "Make Student"}
+                        </button>
+                      )}
+                      <button
+                        onClick={() => toggleActive(u.id, u.active)}
+                        className={`px-3 py-1 text-sm rounded-lg shadow transition-all duration-300 ${u.active ? 'bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white' : 'bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white'}`}
+                      >
+                        {u.active ? "Disable" : "Enable"}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }
